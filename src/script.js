@@ -26,9 +26,38 @@ const obterDados = async(city) => {
 }
 
 const mostrarDados = async (city) => {
-    const data = await obterDados(city);
+    try{
+        const data = await obterDados(city);
+
+    cidElement.innerHTML = data.name;
+    paisELement.setAttribute("src", apiPaisURL1 + data.sys.country + apiPaisURL2);
+    tempELement.innerText = parseInt(data.main.temp);
+    condELement.innerText = data.weather[0].description;
+    iconTempELement.setAttribute("src", `https://openweathermap.org/img/wn/${data.weather[0].icon}.png`);
+    umidELement.innerText = `${data.main.humidity}%`;
+    ventELement.innerText = `${data.wind.speed}km/h`;
+
+    infoContainer.classList.remove("hide");
 
     console.log(data);
+    } catch (error) {
+        console.log('O erro é: ' + error);
+    } 
 }
 
-mostrarDados('Adamantina');
+// Eventos
+buscaBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const city = inputCidade.value;
+
+    mostrarDados(city);
+});
+
+inputCidade.addEventListener("keyup", (e) => {
+    if(e.code === "Enter") {
+        const city = e.target.value;
+
+        mostrarDados(city);
+    }
+});
